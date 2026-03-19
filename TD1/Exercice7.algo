@@ -1,0 +1,19 @@
+VARIABLES
+    TAB[3] tableau
+    input REEL
+    tmp REEL
+DEBUT:
+    POUR(i <- 0, i < 3, i <- i +1) ALORS
+        AFFICHER("ENtree un nombre : )
+        LIRE(input)
+        TAB[i] <- input
+    FIN POUR
+    POUR(i <- 0, i < 3, i <- i + 1) ALORS
+        SI(TAB[i] > TAB[i + 1]) ALORS
+            tmp <- TAB[i]
+        FIN SI
+    FIN POUR
+    AFFICHER("Le max est : ")
+    AFFICHER(tmp)
+
+FIN

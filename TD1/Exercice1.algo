@@ -1,0 +1,12 @@
+VARIABLE:
+    input REEL
+
+DEBUT:
+    AFFICHER("ENTER A NUMBER")
+    LIRE(input)
+    IF(input < 0) ALORS
+        AFFICHER("NEGATIF")
+    SINON
+        AFFICHER("POSITIV")
+    FIN SI
+FIN

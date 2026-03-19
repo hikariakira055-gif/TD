@@ -1,0 +1,13 @@
+VARIABLES
+    N REEL
+DEBUT:
+    AFFICHER("les diviseur du nombre ")
+    LIRE(N)
+    POUR(i <- 0, i < 100, i <- i + 1)ALORS
+        SI(i % N = 0)ALORS
+        AFFICHER(i)
+        SINON
+        **ne fait rien**
+        FIN SI
+    FIN POUR
+FIN

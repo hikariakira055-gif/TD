@@ -1,0 +1,17 @@
+VARIABLE
+    note1 REEL
+    note2 REEL
+    Somme REEL
+    Moyenne REEL
+DEBUT:
+    AFFICHER("La note 1 : ")
+    LIRE(note1)
+    AFFICHER("La note 2 : ")
+    LIRE(note2)
+    Somme <- note1 + note2
+    Moyenne <- Somme / 2
+    AFFICHER("La Somme : ")
+    AFFICHER(Somme)
+    AFFICHER("La Moyenne : ")
+    AFFICHER(Moyenne)
+FIN

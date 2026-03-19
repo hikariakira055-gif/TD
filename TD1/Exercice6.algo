@@ -1,0 +1,19 @@
+VARIABLES:
+    note1 REEL
+    credits_note1 REEL
+    note2 REEL
+    credits_note2 REEL
+    moyenne REEL
+DEBUT:
+    AFFICHER("La note A : ")
+    LIRE(note1)
+    AFFICHER("Delle est sont credit? : ")
+    LIRE(credits_note1)
+    AFFICHER("La note B : ")
+    LIRE(note2)
+    AFFICHER("Delle est sont credit? : ")
+    LIRE(credits_note2)
+
+    moyenne <- (note1 * credits_note1 + note2 * credits_note2) / 2
+    AFFICHER("La moyenne est : ")
+    AFFICHER(moyenne) 

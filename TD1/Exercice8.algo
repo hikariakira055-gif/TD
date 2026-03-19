@@ -1,0 +1,10 @@
+VARIABLES
+    N REEL
+
+DEBUT:
+    AFFICHER("N = ")
+    LIRE(N)
+    POUR(i <- 0, i < N, i <- i + 1) ALORS
+        AFFICHER(i)
+    FIN POUR
+FIN

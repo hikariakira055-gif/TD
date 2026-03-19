@@ -1,0 +1,16 @@
+VARIABLE    
+    a REEL
+    b REEL
+    c REEL
+DEBUT:
+    AFFICHER("Enter the first number : ")
+    LIRE(a)
+    AFFICHER("Enter the second number : ")
+    LIRE(b)
+    c <- a * b
+    SI(c < 0) ALORS
+        AFFICHER("The product is negativ")
+    SINON
+        AFFICHER("The prodict is positiv")
+    FIN SI
+FIN

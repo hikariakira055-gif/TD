@@ -1,0 +1,13 @@
+VARIABLES
+    N REEL
+DEBUT:
+    AFFICHER("N = ")
+    LIRE(N)
+    POUR(i <- 0, i < N, i <- i + 1) ALORS
+        SI(i % 2 = 0)ALORS
+            AFFICHER(i)
+        SINON
+        *ne fait rien*
+        FIN SI
+    FIN POUR
+FIN

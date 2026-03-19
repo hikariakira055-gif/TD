@@ -1,0 +1,30 @@
+VARIABLES
+    a REEL
+    b REEL
+    c REEL
+    delta REEL
+    x1, x2, x REEL
+DEBUT:
+    AFFICHER("A = ")
+    LIRE(a)
+    AFFICHER("B = ")
+    LIRE(b)
+    AFFICHER("C = ")
+    LIRE(c)
+
+    delta <- b * b - 4 * a * c
+    SI(delta < 0)ALORS
+        AFFICHER("Solution Complex)
+    SINON SI(delta = 0)ALORS
+        x <- -b / 2 * a
+        AFFICHER("L'unique solution est : ")
+        AFFICHER(x)
+    SINON SI(delta > 0)ALORS
+        x1 <- (-b - sqrt(delta)) / (2 * a)
+        x2 <- (-b + sqrt(delta)) / (2 * a)
+        AFFICHER("Solution 1 : ")
+        AFFICHER(x1)
+        AFFICHER("Solution 2 : ")
+        AFFICHER(x2)
+    FIN SI
+FIN

@@ -1,0 +1,38 @@
+VARIABLE
+    a REEL
+    b REEL
+    c REEL
+    tmp REEL
+DEBUT:
+    a <- 1
+    b <- 2
+    c <- 3
+    AFFICHER("a = ")
+    AFFICHER(a)
+    AFFICHER("b = )
+    AFFICHER(b)
+    tmp <- a
+    a <- b
+    b <- tmp
+    AFFICHER("a = ")
+    AFFICHER(a)
+    AFFICHER("b = )
+    AFFICHER(b)
+    **********************************
+    a -> b
+    c -> a
+    b -> c
+    **********************************
+    tmp <- a
+    a <- b
+    c <- tmp
+    tmp <- 0
+    tmp <- b
+    b <- c
+    AFFICHER("a = ")
+    AFFICHER(a)
+    AFFICHER("b = )
+    AFFICHER(b)
+    AFFICHER("c = )
+    AFFICHER(c)
+FIN

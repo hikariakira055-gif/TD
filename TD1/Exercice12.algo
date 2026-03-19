@@ -1,0 +1,12 @@
+VARIABLES
+    N REEL
+    Somme REEL
+DEBUT:
+    AFFICHER("LE nombre s'il vous plais : ")
+    LIRE(N)
+    POUR(i <- 0, i < N, i <- i + 1)ALORS
+        Somme = Somme * i
+    FIN POUR
+    AFFICER("La Somme est ")
+    AFFICHER(Somme)
+FIN
