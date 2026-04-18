@@ -1,32 +1,32 @@
 #include<stdio.h>
 #include<stdlib.h>
-int T[50];
+int T[5];
 int counter, tmp, c;
 int input;
 int main(void){
     
-    for (int i = 0; i < 50; i ++) {
+    for (int i = 0; i < 5; i ++) {
         printf("enter a value");
         scanf("%d", &input);
         T[i] = input;
     }
-    for(int i = 0; i < 50; i ++){
+    for(int i = 0; i < 5; i ++){
         if(T[i] == 0){
             counter++;  
         }
     }
-    int *tab = (int *)malloc((50 - counter) * sizeof(int));
+    int *tab = (int *)malloc((5 - counter) * sizeof(int));
     if(!tab){printf("Error ! ");}
 
-    for(int i = 0; i < 50; i ++){
+    for(int i = 0; i < 5; i ++){
         if(T[i] != 0){
-            c++;
             tab[c] = T[i];
+            c++;
         }else if(T[i] == 0){
             c = c;
         }
     }
-    for(int i = 0; i < (50 - counter); i++){
+    for(int i = 0; i < (5 - counter); i++){
         printf("%d", tab[i]);
     }
     

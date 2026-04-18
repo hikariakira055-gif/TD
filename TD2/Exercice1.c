@@ -1,16 +1,29 @@
-#include<stdio.h>
-int T[50];
-int somme;
-int input;
-int main(void){
-    for (int i = 0; i < 50; i ++) {
-        printf("enter a value");
+#include <stdio.h>
+
+int sort(int *Tab);
+int sort(int *Tab)
+{
+    int tmp, input;
+    
+    for (int i = 0; i < 5; i++) {
         scanf("%d", &input);
         T[i] = input;
     }
-    for(int i = 0; i < 50; i++){
-        somme = somme + T[i];
+    printf("---------------------------------------------\n");
+    int max = T[0];
+    for(int i = 0; i < 5; i++){
+        if(T[i] > max){
+            max = T[i];
+        }
     }
-    printf("The sum is : %d", somme);
-    return (0);
+    printf("--------------------------");
+    printf("le max est %d",max);
+}
+
+int main(void){
+    int T[5];
+    
+    sort(T);
+    
+    return(0);
 }
