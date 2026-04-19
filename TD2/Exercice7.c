@@ -1,7 +1,9 @@
 #include<stdio.h>
 
-int main(void){
-    int somme;
+void scal(void);
+void scal(void)
+{
+     int somme;
     int A[3] = {1, 5, 9};
     int B[3] = {8, 6, 2};
 
@@ -9,6 +11,10 @@ int main(void){
         somme = somme + (A[i] * B[i]);
     }
     printf("Le prosuit scalaire est %d", somme);
+}
 
+int main(void){
+   
+    scal();
     return (0);
 }

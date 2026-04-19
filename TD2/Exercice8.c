@@ -1,6 +1,8 @@
 #include<stdio.h>
 
-int main(void){
+void func(void);
+void func(void)
+{
     int A[5] = {1, 5, 6, 0, 0};
     int min, max;
     int min_halt, max_halt;
@@ -26,6 +28,10 @@ int main(void){
     }
     printf("the max is : %d at the position : %d", max, max_halt);
     printf("the min is : %d at the position : %d", min, min_halt);
+}
 
+int main(void){
+    
+    func();
     return (0);
 }

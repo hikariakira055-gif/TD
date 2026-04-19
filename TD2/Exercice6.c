@@ -1,9 +1,11 @@
 #include<stdio.h>
 #include <stdlib.h>
 int N, M, input;
-int main(void)
+
+void func(void);
+void func(void)
 {
-    printf("pour A ,N = ");
+     printf("pour A ,N = ");
     scanf("%d", &N);
     printf("Pour B, M = ");
     scanf("%d", &M);
@@ -14,7 +16,12 @@ int main(void)
         printf("Error ! ");
     }
    
-    
+}
 
+int main(void)
+{
+   
+    
+    func();
     return (0);
 }

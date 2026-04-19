@@ -3,7 +3,9 @@
 
 int counter = 0, tmp, c, c_pos, cp, c_neg, cn;
 int input;
-int main(void)
+
+void tri(void);
+void tri(void)
 {
     int *T = (int *)malloc(5 * sizeof(int));
     if(!T)
@@ -103,5 +105,10 @@ int main(void)
         printf("%d", tab[i]);
     }
     
+}
+
+int main(void)
+{
+    tri();
     return (0);
 }

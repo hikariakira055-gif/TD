@@ -1,11 +1,13 @@
 #include<stdio.h>
-int T[5];
+
+
+void tri(void);
+void tri(void)
+{
+    int T[5];
 int tmp, id;
 int input;
 int max;
-int main(void)
-{
-
     for (int i = 0; i < 5; i ++)
      {
         printf("enter a value");
@@ -26,6 +28,12 @@ int main(void)
         }
     }
     printf("The max is %d at %d position", max, (id + 1));
+}
+
+int main(void)
+{
+
+    tri();
   
     return (0);
 }

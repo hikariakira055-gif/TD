@@ -3,6 +3,7 @@
 int sort(int *Tab);
 int sort(int *Tab)
 {
+    int T[5];
     int tmp, input;
     
     for (int i = 0; i < 5; i++) {
@@ -21,8 +22,8 @@ int sort(int *Tab)
 }
 
 int main(void){
-    int T[5];
     
+    int T[5] = {1, 2, 3, 4, 5};
     sort(T);
     
     return(0);

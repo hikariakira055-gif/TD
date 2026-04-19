@@ -3,7 +3,9 @@
 
 int counter, tmp, c, c_pos, cp, c_neg, cn;
 int input;
-int main(void)
+
+void func(void);
+void func(void)
 {
     int *T = (int *)malloc(5 * sizeof(int));
     if(!T)
@@ -81,5 +83,10 @@ int main(void)
         printf("%d ,", T_pos[i]);
     }
     
+}
+
+int main(void)
+{
+    func();
     return (0);
 }

@@ -1,10 +1,13 @@
 #include<stdio.h>
 #include<stdlib.h>
-int T[5];
+
+void func(void);
+void func(void)
+{
+    int T[5];
 int counter, tmp, c;
 int input;
-int main(void){
-    
+
     for (int i = 0; i < 5; i ++) {
         printf("enter a value");
         scanf("%d", &input);
@@ -29,6 +32,11 @@ int main(void){
     for(int i = 0; i < (5 - counter); i++){
         printf("%d", tab[i]);
     }
+}
+
+int main(void){
     
+    
+    func();
     return (0);
 }
