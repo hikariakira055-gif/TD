@@ -195,7 +195,7 @@ void operation(int *number, char *op, int num_size, int op_size)
     float result;int c = 0;int mult_ = 0;int ___c___ = 0;int jump = 0;int al_jmp = 0;
     int div_n = 0;
 
-    for (int i = 0; i < (num_size - number_of_divide - 1); i++)
+    for (int i = 0; i < (num_size - number_of_divide); i++)
     {
         if(op__[i] == '*')
         {
@@ -209,11 +209,11 @@ void operation(int *number, char *op, int num_size, int op_size)
         }
         else
         {
+            div_n++;
             multipluxer[___c___] = mult_;
             mult_=0;
             printf("Other ");
             ___c___++;
-            div_n++;
         }
         
     
@@ -225,10 +225,17 @@ void operation(int *number, char *op, int num_size, int op_size)
     
     float *value1 = (float*)malloc((num_size - number_of_divide) * sizeof(float));
     char *op__1 = (char*)malloc(op_size * sizeof(char));
-
+    int halt = 0;
     for (int i = 0; i < (num_size - number_of_divide - 1); i++)
     {
-        
+        if(op__[i] == '*')
+        {
+            for (int j = i; i < multipluxer[]; i++)
+            {
+                /* code */
+            }
+            
+        }
     }
     
 
