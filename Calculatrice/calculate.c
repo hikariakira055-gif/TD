@@ -1,0 +1,233 @@
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+#include<ctype.h>
+
+char func[1024];
+char func__[1024];
+char ini[1024];
+float x;
+int fx_len = 0;
+float y;
+
+
+char number[30];
+int __num__;
+
+int all_number[100];
+char all_op[100];
+int printf_counter = 0;
+    int char_counter = 0;
+//---------------------------------------------
+
+void display(char **arg, int narg);
+void display(char **arg, int narg)
+{
+    int c = 0;
+    fx_len = strlen(arg[1]);
+    x = atof(arg[5]);
+    printf("nombre : %d \n", narg);
+    printf("valeur arg1 : %s\n", arg[1]);
+    printf("valeur arg1 len : %d\n", fx_len);
+    printf("valeur arg2 : %s\n", arg[2]);
+    printf("valeur arg3 : %s\n", arg[3]);
+    printf("valeur arg5 : %s\n", arg[5]);
+
+    printf("Lenght : %d\n", strlen(arg[1]));
+    for (int i = 0; i < strlen(arg[1]); i++)
+    {
+        func[i] = arg[1][i];
+    }
+    for (int i = 2; i < strlen(arg[1]); i++)
+    {
+        func__[c] = func[i];
+        c++;
+    }
+    printf("---------------------------------------\n");
+    printf("%f\n", x);
+    printf("---------------------------------------\n");
+
+    int num;
+    int __c__ = 0;
+    int _c_ = 0;
+    int _cc_ = 0;
+    
+    for (int i = 0; i < strlen(arg[1]) - 2; i++)
+    {
+        if(isdigit(func__[i]))
+        {
+            number[__c__] = func__[i];
+            number[__c__ + 1] = '\0';
+            __c__++;
+        }
+        else
+        {   if(__c__ > 0)
+            {
+                num = atoi(number);
+                //printf("%d ", num);
+                all_number[_c_] = num;
+                __c__ = 0;
+                printf_counter++;
+                _c_++;
+            }
+            
+        }
+
+        if(func__[i] == 'x')
+        {
+            //printf("%f ", x);
+            all_number[_c_] = x;
+            printf_counter++;
+            __c__ = 0;
+            _c_++;
+        }
+        if(func__[i] == '+' || func__[i] == '-' || func__[i] == '*' ||func__[i] == '/')
+        {
+            all_op[_cc_] = func__[i];
+            all_op[_cc_+1] = '\0';
+            _cc_++;
+            char_counter++;
+        }
+        
+    }
+    if(__c__ > 0)
+    {
+        num = atoi(number);
+        //printf("%d ", num);
+        all_number[_c_] = num;
+        printf_counter++;
+        __c__ = 0;
+        _c_++;
+    }
+    
+    for (int i = 0; i < strlen(arg[1]) - 2; i++)
+    {
+        //printf("%d \n", all_number[i]);
+        printf("%c ", all_op[i]);
+    }
+    printf("\n");
+    for (int i = 0; i < printf_counter; i++)
+    {
+        printf("%d ", all_number[i]);
+        //printf("%c ", all_op[i]);
+    }
+    
+    printf("\n");
+}
+
+
+void operation(int *number, char *op, int num_size, int op_size);
+void operation(int *number, char *op, int num_size, int op_size)
+{
+    int is_divide;int is_mult;int is_add;int sub;
+    float *value = (float*)malloc(num_size * sizeof(float));
+    char *op__ = (char*)malloc(op_size * sizeof(char));
+    
+    for(int k = 0; k < op_size; k++)    op__[k]=op[k];
+
+    float div_result = 0.0;
+    int number_of_divide=0;
+    int dvs_ = 0;
+    for (int  i = 0; i < num_size; i++)
+    {
+        
+        if (*(op+i) == '/')
+        {
+            is_divide = 1;
+            printf("division : ");
+            div_result = ((float)number[i] / (float)number[i+1]);
+            printf("%f \n", div_result);
+            number_of_divide++;
+            value[dvs_] = div_result;
+            i++;
+        }
+        else
+        {
+            value[dvs_] = number[i];
+        }
+        dvs_++;
+    }
+    float *tmp = realloc(value, (num_size - number_of_divide) * sizeof(float));
+    if (tmp == NULL) {
+   
+        printf("Erreur : plus de mémoire !\n");
+        free(value); 
+        exit(1);
+    }
+    value = tmp;
+    for (int  i = 0; i < (num_size - number_of_divide); i++)
+    {
+        printf("%f  ", value[i]);
+    }
+
+    for (int i = 0; i < op_size; i++)
+    {
+        int j = i;
+        if(*(op__+i) == '/')
+        {
+            for (int  j = i; j < op_size; j++)
+            {
+                op__[j] = op__[j+1];
+            }
+            i--;
+            op_size--;
+        }
+    }
+    
+    char *tmp__ = realloc(op__, op_size*sizeof(char));
+    if (tmp__ == NULL) 
+    {
+        
+        printf("Erreur : plus de mémoire !\n");
+        free(op__); 
+        exit(1);
+    }
+    op__=tmp__;
+    for (int  i = 0; i < op_size; i++)
+    {
+        printf("%c  ", op__[i]);
+    }
+    printf("\n");
+
+
+    float *value1 = (float*)malloc((num_size - number_of_divide) * sizeof(float));
+
+    float *multipluxer = (float*)malloc((num_size - number_of_divide) * sizeof(float));
+
+    char *op__1 = (char*)malloc(op_size * sizeof(char));
+    float result;int c = 0;int mult_ = 0;int ___c___ = 0;int jump = 0;int al_jmp = 0;
+
+    for (int i = 0; i < (num_size - number_of_divide); i++)
+    {
+        if(op__[i] == '*')
+        {
+            result = value[i] * value[i+1];
+            while (op__[i+c] == '*')
+            {
+                
+                c++;
+            }
+            
+        }
+        else
+        {
+            
+        }
+        //result = 0;
+        
+      
+    }
+    
+
+}
+
+
+
+int main(int narg, char **arg)
+{
+    display(arg, narg);
+    operation(all_number, all_op, printf_counter, char_counter);
+    
+    return (0);
+}
+
