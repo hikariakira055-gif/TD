@@ -226,15 +226,15 @@ void operation(int *number, char *op, int num_size, int op_size)
     float *value1 = (float*)malloc((num_size - number_of_divide) * sizeof(float));
     char *op__1 = (char*)malloc(op_size * sizeof(char));
     int halt = 0;
+    float result___ = 0.0;
     for (int i = 0; i < (num_size - number_of_divide - 1); i++)
     {
         if(op__[i] == '*')
         {
-            for (int j = i; i < multipluxer[]; i++)
+            for (int j = i; j < (i + multipluxer[halt]); j++)
             {
-                /* code */
+                result___ *= value[j];
             }
-            
         }
     }
     
