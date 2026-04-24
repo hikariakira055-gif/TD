@@ -228,7 +228,7 @@ void operation(int *number, char *op, int num_size, int op_size)
     char *op__1 = (char*)malloc(op_size * sizeof(char));
     int halt = 0;
     float result___ = 1.0;
-    int saut;
+    int saut;int ____c____ = 0;int counter____ = 0;
     for (int i = 0; i < (num_size - number_of_divide - 1); i++)
     {
         if(op__[i] == '*')
@@ -237,13 +237,20 @@ void operation(int *number, char *op, int num_size, int op_size)
             for (int j = i; j <= (i + multipluxer[halt]); j++)
             {
                 result___ *= value[j];
-                
-                
+                value1[____c____] = result___;  
+                counter____++;
             }
+            
             
             saut = (int)multipluxer[halt];
             i += (saut - 1);
             halt++;
+            ____c____++;
+        }
+        else
+        {
+            value1[____c____] = value[i+1];
+            counter____++;
         }
         printf("mutliplication : %f\n", result___);
         result___ = 1.0;
@@ -251,9 +258,12 @@ void operation(int *number, char *op, int num_size, int op_size)
     }
     printf("\n");
 
+
+    for (int i = 0; i < counter____; i++)
+    {
+        printf("%f \n", value1[i]);
+    }
     
-
-
 }
 
 
