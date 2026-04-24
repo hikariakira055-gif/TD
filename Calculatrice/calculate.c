@@ -196,28 +196,42 @@ void operation(int *number, char *op, int num_size, int op_size)
 
     char *op__1 = (char*)malloc(op_size * sizeof(char));
     float result;int c = 0;int mult_ = 0;int ___c___ = 0;int jump = 0;int al_jmp = 0;
+    int div_n = 0;
 
-    for (int i = 0; i < (num_size - number_of_divide); i++)
+    for (int i = 0; i < (num_size - number_of_divide - 1); i++)
     {
         if(op__[i] == '*')
         {
-            result = value[i] * value[i+1];
-            while (op__[i+c] == '*')
-            {
-                
-                c++;
-            }
             
+            if(op__[i] == '*')
+            {
+                printf("Mult ");
+                mult_++;
+            }
+
         }
         else
         {
-            
+            multipluxer[___c___] = mult_;
+            mult_=0;
+            printf("Other ");
+            ___c___++;
+            div_n++;
         }
-        //result = 0;
         
-      
+    
+    }
+    for (int i = 0; i < div_n; i++)
+    {
+        printf("%f ", multipluxer[i]);
     }
     
+    for (int i = 0; i < (num_size - number_of_divide - 1); i++)
+    {
+        
+    }
+    
+
 
 }
 
