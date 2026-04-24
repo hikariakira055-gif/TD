@@ -119,6 +119,7 @@ void display(char **arg, int narg)
 void operation(int *number, char *op, int num_size, int op_size);
 void operation(int *number, char *op, int num_size, int op_size)
 {
+    //--------------------------------------Gestion de l'operation division prioriter N°1
     int is_divide;int is_mult;int is_add;int sub;
     float *value = (float*)malloc(num_size * sizeof(float));
     char *op__ = (char*)malloc(op_size * sizeof(char));
@@ -189,12 +190,8 @@ void operation(int *number, char *op, int num_size, int op_size)
     }
     printf("\n");
 
-
-    float *value1 = (float*)malloc((num_size - number_of_divide) * sizeof(float));
-
+    //--------------------------------------Gestion de l'operation multiplication prioriter N°2
     float *multipluxer = (float*)malloc((num_size - number_of_divide) * sizeof(float));
-
-    char *op__1 = (char*)malloc(op_size * sizeof(char));
     float result;int c = 0;int mult_ = 0;int ___c___ = 0;int jump = 0;int al_jmp = 0;
     int div_n = 0;
 
@@ -226,6 +223,9 @@ void operation(int *number, char *op, int num_size, int op_size)
         printf("%f ", multipluxer[i]);
     }
     
+    float *value1 = (float*)malloc((num_size - number_of_divide) * sizeof(float));
+    char *op__1 = (char*)malloc(op_size * sizeof(char));
+
     for (int i = 0; i < (num_size - number_of_divide - 1); i++)
     {
         
