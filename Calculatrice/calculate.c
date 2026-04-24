@@ -39,6 +39,8 @@ void display(char **arg, int narg)
 
     printf("Lenght : %d\n", strlen(arg[1]));
 
+    char ma_variable = arg[3][0];
+
     for (int i = 0; i < strlen(arg[1]); i++)
     {
 
@@ -92,7 +94,7 @@ void display(char **arg, int narg)
             
         }
 
-        if(func__[i] == 'x')
+        if(func__[i] == ma_variable)
         {
 
             //printf("%f ", x);
@@ -401,7 +403,7 @@ void operation(int *number, char *op, int num_size, int op_size)
 
 int main(int narg, char **arg)
 {
-    
+
     display(arg, narg);
     operation(all_number, all_op, printf_counter, char_counter);
     
