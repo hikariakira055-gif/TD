@@ -152,7 +152,14 @@ void display(char **arg, int narg)
 void operation(int *number, char *op, int num_size, int op_size); // traitement des 2 chaine
 void operation(int *number, char *op, int num_size, int op_size)
 {
+
+    //##############################################################################################################
+
     //--------------------------------------Gestion de l'operation division prioriter N°1
+
+    //##############################################################################################################
+
+
     int is_divide;int is_mult;int is_add;int sub;
     float *value = (float*)malloc(num_size * sizeof(float));
     char *op__ = (char*)malloc(op_size * sizeof(char));
@@ -254,7 +261,12 @@ void operation(int *number, char *op, int num_size, int op_size)
 
     printf("\n");
 
+    //##############################################################################################################
+
     //--------------------------------------Gestion de l'operation multiplication prioriter N°2
+
+    //##############################################################################################################
+
     float *multipluxer = (float*)malloc((num_size - number_of_divide) * sizeof(float));
     float result;int c = 0;int mult_ = 0;int ___c___ = 0;int jump = 0;int al_jmp = 0;
     int div_n = 0;
@@ -396,6 +408,14 @@ void operation(int *number, char *op, int num_size, int op_size)
         printf("%c ", op__[i]);
 
     }
+
+    printf("\n");
+
+    //##############################################################################################################
+
+    //--------------------------------------Gestion de l'operation +/- prioriter N°3
+
+    //##############################################################################################################
     
     
 }
