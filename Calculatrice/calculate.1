@@ -1,0 +1,21 @@
+.TH CALCULATE 1 "24 Avril 2026" "V1.0" "Manuel de l'utilisateur"
+.SH NOM
+calculate \- Moteur de calcul polynomial complexe
+.SH SYNOPSIS
+.B ./calculate
+[nom_fonction]=[la_fonction] : [variable] = [valeur]
+.SH DESCRIPTION
+.B calculate
+est une commande permettant de faire des calculs polynomiaux complexes. 
+Elle supporte les opérateurs +, -, *, /.
+.SH LIMITATIONS
+.TP
+.B Polynômes uniquement
+Le moteur nécessite au moins 2 opérateurs pour fonctionner correctement. Les calculs unitaires (ex: 1+1) ne sont pas supportés dans cette version.
+.TP
+.B Caractères simples
+Les noms de variables et de fonctions doivent être un seul caractère (ex: x, y).
+.SH EXEMPLE
+.B ./calculate y=1/2*x*x+2*x-2 : x = 5
+.SH AUTEUR
+Akira & Eva
