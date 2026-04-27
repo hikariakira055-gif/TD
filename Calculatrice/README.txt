@@ -60,5 +60,3 @@ Syntax de la commande:
                     ./calculate y=1/2*x*x+2*x-2 : x = 5
 
                     y = 20.5
-
-    /usr/local/bin/

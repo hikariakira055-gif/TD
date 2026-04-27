@@ -8,9 +8,9 @@
 char func[1024];
 char func__[1024];
 char ini[1024];
-double x;
+float x;
 int fx_len = 0;
-double y;
+float y;
 
 
 char number[30];
@@ -30,6 +30,13 @@ void display(char **arg, int narg)
     int c = 0;
     fx_len = strlen(arg[1]);
     x = atof(arg[5]);
+    int len = strlen(arg[1]);
+
+    if(narg != 6 || !arg[5])
+    {
+        printf("Erreur de syntax ! ");
+        exit(1);
+    }
 
     //printf("nombre : %d \n", narg);
     //printf("valeur arg1 : %s\n", arg[1]);
@@ -39,6 +46,8 @@ void display(char **arg, int narg)
     //printf("valeur arg5 : %s\n", arg[5]);
 
     //printf("Lenght : %d\n", strlen(arg[1]));
+
+    
 
     char ma_variable = arg[3][0];
 
@@ -60,13 +69,15 @@ void display(char **arg, int narg)
     }
 
     //printf("---------------------------------------\n");
-    //printf("%lf\n", x);
+    //printf("%f\n", x);
     //printf("---------------------------------------\n");
 
     int num;
     int __c__ = 0;
     int _c_ = 0;
     int _cc_ = 0;
+
+    int total_counter = 0;
     
     for (int i = 0; i < strlen(arg[1]) - 2; i++)
     {
@@ -77,12 +88,13 @@ void display(char **arg, int narg)
             number[__c__] = func__[i];
             number[__c__ + 1] = '\0';
             __c__++;
+            total_counter++;
 
         }
 
         else
         {  
-
+            total_counter++;
             if(__c__ > 0)
             {
 
@@ -100,7 +112,7 @@ void display(char **arg, int narg)
         if(func__[i] == ma_variable)
         {
 
-            //printf("%lf ", x);
+            //printf("%f ", x);
             all_number[_c_] = x;
             printf_counter++;
             __c__ = 0;
@@ -150,6 +162,25 @@ void display(char **arg, int narg)
     }
     
     //printf("\n");
+    
+    // On ajoute le "* 1"
+all_number[printf_counter] = 1;
+all_op[char_counter] = '*';
+printf_counter++;
+char_counter++;
+
+// On ajoute le "+ 0"
+all_number[printf_counter] = 0;
+all_op[char_counter] = '+';
+printf_counter++;
+char_counter++;
+
+// On ferme la chaîne d'opérateurs proprement
+all_op[char_counter] = '\0';
+
+
+
+
 }
 
 void operation(int *number, char *op, int num_size, int op_size); // traitement des 2 chaine
@@ -164,12 +195,12 @@ void operation(int *number, char *op, int num_size, int op_size)
 
 
     int is_divide;int is_mult;int is_add;int sub;
-    double *value = (double*)malloc(num_size * sizeof(double));
+    float *value = (float*)malloc(num_size * sizeof(float));
     char *op__ = (char*)malloc(op_size * sizeof(char));
     
     for(int k = 0; k < op_size; k++)    op__[k]=op[k];
 
-    double div_result = 0.0;
+    float div_result = 0.0;
     int number_of_divide=0;
     int dvs_ = 0;
 
@@ -181,8 +212,8 @@ void operation(int *number, char *op, int num_size, int op_size)
 
             is_divide = 1;
            // printf("division : ");
-            div_result = ((double)number[i] / (double)number[i+1]);
-            //printf("%lf \n", div_result);
+            div_result = ((float)number[i] / (float)number[i+1]);
+            //printf("%f \n", div_result);
             number_of_divide++;
             value[dvs_] = div_result;
             i++;
@@ -200,7 +231,7 @@ void operation(int *number, char *op, int num_size, int op_size)
 
     }
 
-    double *tmp = realloc(value, (num_size - number_of_divide) * sizeof(double));
+    float *tmp = realloc(value, (num_size - number_of_divide) * sizeof(float));
 
     if (tmp == NULL) {
    
@@ -215,7 +246,7 @@ void operation(int *number, char *op, int num_size, int op_size)
     for (int  i = 0; i < (num_size - number_of_divide); i++)
     {
 
-        //printf("%lf  ", value[i]);
+        //printf("%f  ", value[i]);
 
     }
 
@@ -270,8 +301,8 @@ void operation(int *number, char *op, int num_size, int op_size)
 
     //##############################################################################################################
 
-    double *multipluxer = (double*)malloc((num_size - number_of_divide) * sizeof(double));
-    double result;int c = 0;int mult_ = 0;int ___c___ = 0;int jump = 0;int al_jmp = 0;
+    float *multipluxer = (float*)malloc((num_size - number_of_divide) * sizeof(float));
+    float result;int c = 0;int mult_ = 0;int ___c___ = 0;int jump = 0;int al_jmp = 0;
     int div_n = 0;
 
     for (int i = 0; i < (num_size - number_of_divide); i++)
@@ -306,16 +337,16 @@ void operation(int *number, char *op, int num_size, int op_size)
     for (int i = 0; i < div_n; i++)
     {
 
-        //printf("%lf ", multipluxer[i]);
+        //printf("%f ", multipluxer[i]);
 
     }
 
     //printf("\n");
 
-    double *value1 = (double*)malloc((num_size - number_of_divide) * sizeof(double));
+    float *value1 = (float*)malloc((num_size - number_of_divide) * sizeof(float));
     char *op__1 = (char*)malloc(op_size * sizeof(char));
     int halt = 0;
-    double result___ = 1.0;
+    float result___ = 1.0;
     int saut;int ____c____ = 0;int counter____ = 0;
 
     for (int i = 0; i < (num_size - number_of_divide - 1); i++)
@@ -350,7 +381,7 @@ void operation(int *number, char *op, int num_size, int op_size)
 
         }
 
-        //printf("mutliplication : %lf\n", result___);
+        //printf("mutliplication : %f\n", result___);
         result___ = 1.0;
         
     }
@@ -361,7 +392,7 @@ void operation(int *number, char *op, int num_size, int op_size)
     for (int i = 0; i < counter____; i++)
     {
 
-        //printf("%lf \n", value1[i]);
+        //printf("%f \n", value1[i]);
 
     }
 
@@ -441,11 +472,11 @@ void operation(int *number, char *op, int num_size, int op_size)
     for (int i = 0; i < (strlen(op__) + 1); i++)
     {
 
-        //printf("%lf \n", value1[i]);
+        //printf("%f \n", value1[i]);
 
     }
 
-    double Summ = 0;
+    float Summ = 0;
 
     for (int i = 0; i < (strlen(op__) + 1); i++)
     {
@@ -454,7 +485,7 @@ void operation(int *number, char *op, int num_size, int op_size)
 
     }
 
-    printf(" %c  =  %lf",var_final ,Summ);
+    printf(" %c  =  %f",var_final ,Summ);
     
     
     
