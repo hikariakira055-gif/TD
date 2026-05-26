@@ -14,8 +14,12 @@ typedef struct Etudiant
     char othername[OTHER_NAME_LEN];
     char adress[ADDR];
     char level[5];
+    char birth_date[100];
+
     
 }Etudiant;
+
+
 
 
 void get_info(Etudiant person);
@@ -27,22 +31,26 @@ void search(void);
 void mod(void);
 int line(void);
 
+
+
+
 int line(void)
 {
-    FILE * file = fopen("liste", "r");
+    FILE * file = fopen("liste.txt", "r");
 
     if(!file)
     {
         printf("There is an Error while openning the file ! ");
     }
-    char just[4][50];
+    char just[5][50];
     int i = 0;
-    while(fscanf(file, "%s %s %s %s %s", just[0], just[1], just[2], just[3]) == 4)
+    int gold;
+    while(fscanf(file, "%s %s %s %s %s", just[0], just[1], just[2], just[3], just[4]) == 5)
     {
         i++;
     }
     fclose(file);
-    retirn (i);
+    return (i);
 }
 
 void mod(void)
@@ -57,7 +65,7 @@ void mod(void)
 
     int i__ = 0;
     Etudiant *ptr = (Etudiant * )malloc(line()  * sizeof(Etudiant));
-    while(fscanf(data_file, "%s %s %s %s", ptr[i__].level, ptr[i__].name, ptr[i__].othername, ptr[i__].adress) == 4)
+    while(fscanf(data_file, "%s %s %s %s %s", ptr[i__].level, ptr[i__].name, ptr[i__].othername, ptr[i__].adress, ptr[i__].birth_date) == 5)
     {
 
         i__++;
@@ -81,12 +89,11 @@ void mod(void)
             printf("Prenom : %s\n", ptr[i].othername);
             printf("Localisation : %s\n", ptr[i].adress);
             printf("Niveaux : %s \n", ptr[i].level);
+            printf("Date de naissance : %s \n", ptr[i].birth_date);
             id = i;
         }
         
     }
-
-    
 
     Etudiant aleatoire;
 
@@ -101,6 +108,8 @@ void mod(void)
     scanf("%s", &aleatoire.adress);
     printf("                Entrez votre niveaux : ");
     scanf("%s", &aleatoire.level);
+    printf("                Entrez votre date de naissance (dd/mm/yy) : ");
+    scanf("%s", &aleatoire.birth_date);
     printf("\n");
     printf("══════════════════════════════════ Confirmer pour %s ═══════════════════════════════════════\n", aleatoire.name);
 
@@ -119,7 +128,7 @@ void mod(void)
 
     for (int k = 0; k < i__; k++)
     {
-        fprintf(data_file1, "%s %s %s %s\n", ptr[k].level, ptr[k].name, ptr[k].othername, ptr[k].adress);
+        fprintf(data_file1, "%s %s %s %s %s\n", ptr[k].level, ptr[k].name, ptr[k].othername, ptr[k].adress, ptr[k].birth_date);
     }
 
     fclose(data_file1);
@@ -145,7 +154,7 @@ void search(void)
 
     int i__ = 0;
     Etudiant *ptr = (Etudiant * )malloc(line()  * sizeof(Etudiant));
-    while(fscanf(data_file, "%s %s %s %s", ptr[i__].level, ptr[i__].name, ptr[i__].othername, ptr[i__].adress) == 4)
+    while(fscanf(data_file, "%s %s %s %s %s", ptr[i__].level, ptr[i__].name, ptr[i__].othername, ptr[i__].adress, ptr[i__].birth_date) == 5)
     {
 
         i__++;
@@ -177,8 +186,12 @@ void search(void)
             
             if(strcmp(reference, ptr[i].name) == 0)
             {
-               
-                printf("Result of searching : %s %s %s %s \n", ptr[i].name, ptr[i].othername, ptr[i].adress, ptr[i].level);
+                printf("Result of searching\n");
+                printf("═════╣          Nom : %s\n", ptr[i].name);
+                printf("═════╣          Prenom : %s\n", ptr[i].othername);
+                printf("═════╣          Localisation : %s\n", ptr[i].adress);
+                printf("═════╣          Niveaux : %s \n", ptr[i].level);
+                printf("═════╣          Date de naissance : %s \n", ptr[i].birth_date);
             }
         }
     }
@@ -188,7 +201,12 @@ void search(void)
         {
             if(strcmp(reference, ptr[i].othername) == 0)
             {
-                printf("Result of searching : %s %s %s %s \n", ptr[i].name, ptr[i].othername, ptr[i].adress, ptr[i].level);
+                printf("Result of searching\n");
+                printf("═════╣          Nom : %s\n", ptr[i].name);
+                printf("═════╣          Prenom : %s\n", ptr[i].othername);
+                printf("═════╣          Localisation : %s\n", ptr[i].adress);
+                printf("═════╣          Niveaux : %s \n", ptr[i].level);
+                printf("═════╣          Date de naissance : %s \n", ptr[i].birth_date);
             }
         }
     }
@@ -198,7 +216,12 @@ void search(void)
         {
             if(strcmp(reference, ptr[i].adress) == 0)
             {
-                printf("Result of searching : %s %s %s %s \n", ptr[i].name, ptr[i].othername, ptr[i].adress, ptr[i].level);
+                printf("Result of searching\n");
+                printf("═════╣          Nom : %s\n", ptr[i].name);
+                printf("═════╣          Prenom : %s\n", ptr[i].othername);
+                printf("═════╣          Localisation : %s\n", ptr[i].adress);
+                printf("═════╣          Niveaux : %s \n", ptr[i].level);
+                printf("═════╣          Date de naissance : %s \n", ptr[i].birth_date);
             }
         }
     }
@@ -208,7 +231,12 @@ void search(void)
         {
             if(strcmp(reference, ptr[i].level) == 0)
             {
-                printf("Result of searching : %s %s %s %s \n", ptr[i].name, ptr[i].othername, ptr[i].adress, ptr[i].level);
+                printf("Result of searching\n");
+                printf("═════╣          Nom : %s\n", ptr[i].name);
+                printf("═════╣          Prenom : %s\n", ptr[i].othername);
+                printf("═════╣          Localisation : %s\n", ptr[i].adress);
+                printf("═════╣          Niveaux : %s \n", ptr[i].level);
+                printf("═════╣          Date de naissance : %s \n", ptr[i].birth_date);
             }
         }
     }
@@ -286,6 +314,8 @@ void get_info(Etudiant person)
     scanf("%s", &person.adress);
     printf("                Entrez votre niveaux : ");
     scanf("%s", &person.level);
+    printf("                Entrez votre date de naissance (dd/mm/yy) : ");
+    scanf("%s", &person.birth_date);
     printf("\n");
     printf("══════════════════════════════ Confirmer pour %s ════════════════════════════════\n", person.name);
 
@@ -296,7 +326,7 @@ void get_info(Etudiant person)
         printf("There is an error ! ");
     }
 
-    fprintf(data_file, "%s %s %s %s\n", person.level, person.name, person.othername, person.adress);
+    fprintf(data_file, "%s %s %s %s %s\n", person.level, person.name, person.othername, person.adress, person.birth_date);
 
     fclose(data_file);
 
@@ -318,7 +348,7 @@ void sort_by_name(void)
 
     int i__ = 0;
     Etudiant *ptr = (Etudiant * )malloc(line()  * sizeof(Etudiant));
-    while(fscanf(data_file, "%s %s %s %s", ptr[i__].level, ptr[i__].name, ptr[i__].othername, ptr[i__].adress) == 4)
+    while(fscanf(data_file, "%s %s %s %s %s", ptr[i__].level, ptr[i__].name, ptr[i__].othername, ptr[i__].adress, ptr[i__].birth_date) == 5)
     {
 
         i__++;
@@ -368,7 +398,7 @@ void sort_by_other_name(void)
 
     int i__ = 0;
     Etudiant *ptr = (Etudiant * )malloc(line()  * sizeof(Etudiant));
-    while(fscanf(data_file, "%s %s %s %s", ptr[i__].level, ptr[i__].name, ptr[i__].othername, ptr[i__].adress) == 4)
+    while(fscanf(data_file, "%s %s %s %s %s", ptr[i__].level, ptr[i__].name, ptr[i__].othername, ptr[i__].adress, ptr[i__].birth_date) == 5)
     {
 
         i__++;
@@ -447,7 +477,7 @@ int main(void)
         }
         else 
         {
-            printf("Ohhhh %s is not a command ! ", input);
+            printf("Ohhhh %s is not a command ! \n", input);
         }
 
     }
