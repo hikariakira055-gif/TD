@@ -1,0 +1,300 @@
+VARIABLE:
+    // Définition de l'objet étudiant
+    STRUCTURE Etudiant
+        level CHAINE
+        name CHAINE
+        othername CHAINE
+        adress CHAINE
+    FIN STRUCTURE
+
+    // Variables globales et de contrôle
+    input CHAINE
+    Saitama Etudiant
+    reference CHAINE
+    choose ENTIER
+    i__ ENTIER
+    id ENTIER
+    aleatoire Etudiant
+    
+    // Variables pour les boucles et tris
+    i ENTIER
+    j ENTIER
+    k ENTIER
+    temporaire Etudiant
+
+DEBUT:
+    // ========================================================
+    // BOUCLE PRINCIPALE (ÉQUIVALENT DU MAIN)
+    // ========================================================
+    TANT QUE (VRAI) FAIRE
+        AFFICHER(":? ")
+        LIRE(input)
+
+        SI (input == "close") ALORS
+            QUITTER // Arrêt immédiat du programme
+        FIN SI
+
+        SI (input == "register") ALORS
+            APPELER get_info()
+        FIN SI
+
+        SI (input == "sort_n") ALORS
+            APPELER sort_by_name()
+        FIN SI
+
+        SI (input == "clear") ALORS
+            APPELER clear()
+        FIN SI
+
+        SI (input == "sort_on") ALORS
+            APPELER sort_by_other_name()
+        FIN SI
+
+        SI (input == "search") ALORS
+            APPELER search()
+        FIN SI
+
+        SI (input == "modify") ALORS
+            APPELER mod()
+        FIN SI
+
+        // Gestion de l'erreur de commande
+        SI (input != "close" ET input != "register" ET input != "sort_n" ET input != "clear" ET input != "sort_on" ET input != "search" ET input != "modify") ALORS
+            AFFICHER("Ohhhh ")
+            AFFICHER(input)
+            AFFICHER(" is not a command ! ")
+        FIN SI
+    FIN TANT QUE
+FIN
+
+// ========================================================
+// FONCTION : COMPTER LES LIGNES
+// ========================================================
+FONCTION line() : ENTIER
+VARIABLE:
+    just_level, just_name, just_othername, just_adress CHAINE
+    compteur ENTIER
+DEBUT:
+    compteur <- 0
+    OUVRIR_FICHIER("liste.txt", MODE_LECTURE)
+    // On simule la lecture tant qu'on arrive à lire un bloc de 4 mots
+    TANT QUE (LIRE_FICHIER("liste.txt", just_level, just_name, just_othername, just_adress) == SUCCES) FAIRE
+        compteur <- compteur + 1
+    FIN TANT QUE
+    FERMER_FICHIER("liste.txt")
+    RETOURNER(compteur)
+FIN
+
+// ========================================================
+// FONCTION : ENREGISTRER UN ETUDIANT (REGISTER)
+// ========================================================
+FONCTION get_info()
+DEBUT:
+    AFFICHER("═════════════════ VEUILLEZ Entrez vos information personnel ═════════════════════\n")
+    AFFICHER("                Entrez Votre nom : ")
+    LIRE(Saitama.name)
+    AFFICHER("                Entrez votre prenom : ")
+    LIRE(Saitama.othername)
+    AFFICHER("                Entrez votre adress : ")
+    LIRE(Saitama.adress)
+    AFFICHER("                Entrez votre niveaux : ")
+    LIRE(Saitama.level)
+    
+    AFFICHER("══════════════════════════════ Confirmer pour ")
+    AFFICHER(Saitama.name)
+
+    OUVRIR_FICHIER("liste.txt", MODE_AJOUT)
+    ECRIRE_FICHIER("liste.txt", Saitama.level, Saitama.name, Saitama.othername, Saitama.adress)
+    FERMER_FICHIER("liste.txt")
+
+    AFFICHER("Voila ")
+    AFFICHER(Saitama.othername)
+    AFFICHER(" est enregistre ! \n")
+FIN
+
+// ========================================================
+// FONCTION : MODIFIER UN ENREGISTREMENT (MODIFY)
+// ========================================================
+FONCTION mod()
+DEBUT:
+    OUVRIR_FICHIER("liste.txt", MODE_LECTURE)
+    i__ <- 0
+    // Allocation/lecture dans notre structure tableau dynamique
+    TANT QUE (LIRE_FICHIER("liste.txt", ptr[i__].level, ptr[i__].name, ptr[i__].othername, ptr[i__].adress) == SUCCES) FAIRE
+        i__ <- i__ + 1
+    FIN TANT QUE
+    FERMER_FICHIER("liste.txt")
+
+    AFFICHER("Enter votre prenom : ")
+    LIRE(reference) // ici reference fait office d'othername recherché
+    id <- 0
+
+    POUR i <- 0 A (i__ - 1) FAIRE
+        SI (reference == ptr[i].othername) ALORS
+            AFFICHER("Nom : ")
+            AFFICHER(ptr[i].name)
+            AFFICHER("Prenom : ")
+            AFFICHER(ptr[i].othername)
+            AFFICHER("Localisation : ")
+            AFFICHER(ptr[i].adress)
+            AFFICHER("Niveaux : ")
+            AFFICHER(ptr[i].level)
+            id <- i
+        FIN SI
+    FIN POUR
+
+    AFFICHER("═════════════════ VEUILLEZ Entrez vos nouvelle information personnel ═════════════════════\n")
+    AFFICHER("                Entrez Votre nom : ")
+    LIRE(aleatoire.name)
+    AFFICHER("                Entrez votre prenom : ")
+    LIRE(aleatoire.othername)
+    AFFICHER("                Entrez votre adress : ")
+    LIRE(aleatoire.adress)
+    AFFICHER("                Entrez votre niveaux : ")
+    LIRE(aleatoire.level)
+
+    AFFICHER("══════════════════════════════════ Confirmer pour ")
+    AFFICHER(aleatoire.name)
+
+    ptr[id] <- aleatoire // Mise à jour de la mémoire
+
+    // Réécriture complète de la base de données mise à jour
+    OUVRIR_FICHIER("liste.txt", MODE_ECRITURE)
+    POUR k <- 0 A (i__ - 1) FAIRE
+        ECRIRE_FICHIER("liste.txt", ptr[k].level, ptr[k].name, ptr[k].othername, ptr[k].adress)
+    FIN POUR
+    FERMER_FICHIER("liste.txt")
+
+    AFFICHER("Done ! \n")
+FIN
+
+// ========================================================
+// FONCTION : RECHERCHER (SEARCH)
+// ========================================================
+FONCTION search()
+DEBUT:
+    OUVRIR_FICHIER("liste.txt", MODE_LECTURE)
+    i__ <- 0
+    TANT QUE (LIRE_FICHIER("liste.txt", ptr[i__].level, ptr[i__].name, ptr[i__].othername, ptr[i__].adress) == SUCCES) FAIRE
+        i__ <- i__ + 1
+    FIN TANT QUE
+    FERMER_FICHIER("liste.txt")
+
+    AFFICHER("Search by \n(1) search by name\n(2) search by othername\n(3) search by adress\n(4) search by Level\n")
+    AFFICHER("Entrer your choise : ")
+    LIRE(choose)
+    AFFICHER("Entrer your reference : ")
+    LIRE(reference)
+
+    POUR i <- 0 A (i__ - 1) FAIRE
+        SI (choose == 1 ET reference == ptr[i].name) ALORS
+            AFFICHER("Result of searching : ")
+            AFFICHER(ptr[i].name, ptr[i].othername, ptr[i].adress, ptr[i].level)
+        FIN SI
+        SI (choose == 2 ET reference == ptr[i].othername) ALORS
+            AFFICHER("Result of searching : ")
+            AFFICHER(ptr[i].name, ptr[i].othername, ptr[i].adress, ptr[i].level)
+        FIN SI
+        SI (choose == 3 ET reference == ptr[i].adress) ALORS
+            AFFICHER("Result of searching : ")
+            AFFICHER(ptr[i].name, ptr[i].othername, ptr[i].adress, ptr[i].level)
+        FIN SI
+        SI (choose == 4 ET reference == ptr[i].level) ALORS
+            AFFICHER("Result of searching : ")
+            AFFICHER(ptr[i].name, ptr[i].othername, ptr[i].adress, ptr[i].level)
+        FIN SI
+    FIN POUR
+FIN
+
+// ========================================================
+// FONCTION : TRIER PAR NOM (SORT_N)
+// ========================================================
+FONCTION sort_by_name()
+DEBUT:
+    OUVRIR_FICHIER("liste.txt", MODE_LECTURE)
+    i__ <- 0
+    TANT QUE (LIRE_FICHIER("liste.txt", ptr[i__].level, ptr[i__].name, ptr[i__].othername, ptr[i__].adress) == SUCCES) FAIRE
+        i__ <- i__ + 1
+    FIN TANT QUE
+    FERMER_FICHIER("liste.txt")
+
+    // Algorithme de tri à bulles (ton implémentation)
+    POUR i <- 0 A (i__ - 1) FAIRE
+        POUR j <- (i + 1) A (i__ - 1) FAIRE
+            // Si string_cmp renvoie 0, on swap (comme dans ton exo 3 !)
+            SI (APPELER string_cmp(ptr[i].name, ptr[j].name) == 0) ALORS
+                temporaire <- ptr[i]
+                ptr[i] <- ptr[j]
+                ptr[j] <- temporaire
+            FIN SI
+        FIN POUR
+    FIN POUR
+
+    // Affichage du résultat du tri
+    POUR i <- 0 A (i__ - 1) FAIRE
+        AFFICHER(ptr[i].name)
+    FIN POUR
+FIN
+
+// ========================================================
+// FONCTION : TRIER PAR PRENOM (SORT_ON)
+// ========================================================
+FONCTION sort_by_other_name()
+DEBUT:
+    OUVRIR_FICHIER("liste.txt", MODE_LECTURE)
+    i__ <- 0
+    TANT QUE (LIRE_FICHIER("liste.txt", ptr[i__].level, ptr[i__].name, ptr[i__].othername, ptr[i__].adress) == SUCCES) FAIRE
+        i__ <- i__ + 1
+    FIN TANT QUE
+    FERMER_FICHIER("liste.txt")
+
+    POUR i <- 0 A (i__ - 1) FAIRE
+        POUR j <- (i + 1) A (i__ - 1) FAIRE
+            SI (APPELER string_cmp(ptr[i].othername, ptr[j].othername) == 0) ALORS
+                temporaire <- ptr[i]
+                ptr[i] <- ptr[j]
+                ptr[j] <- temporaire
+            FIN SI
+        FIN POUR
+    FIN POUR
+
+    POUR i <- 0 A (i__ - 1) FAIRE
+        AFFICHER(ptr[i].othername)
+    FIN POUR
+FIN
+
+// ========================================================
+// FONCTION : NETTOYER LE FICHIER (CLEAR)
+// ========================================================
+FONCTION clear()
+DEBUT:
+    OUVRIR_FICHIER("liste.txt", MODE_ECRITURE)
+    ECRIRE_FICHIER("liste.txt", "") // On écrase avec du vide
+    FERMER_FICHIER("liste.txt")
+FIN
+
+// ========================================================
+// FONCTION : COMPARAISON DE CHAINES (STRING_CMP)
+// ========================================================
+FONCTION string_cmp(word1: CHAINE, word2: CHAINE) : ENTIER
+VARIABLE:
+    halt ENTIER
+    val_retour ENTIER
+DEBUT:
+    halt <- 0
+    val_retour <- 0
+    
+    TANT QUE (word1[halt] != '\0' OU word2[halt] != '\0') FAIRE
+        SI (word1[halt] == word2[halt]) ALORS
+            halt <- halt + 1
+        SINON
+            SI (word1[halt] < word2[halt]) ALORS
+                val_retour <- 1
+            SINON
+                val_retour <- 0
+            FIN SI
+            INTERROMPRE_BOUCLE // break
+        FIN SI
+    FIN TANT QUE
+    RETOURNER(val_retour)
+FIN
